@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f4f6f8;
+  color: #333;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 25px;
+  color: #3f3f3f;
+}
+
+.form-calculadora-emprestimo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  align-items: flex-end;
+  gap: 15px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+}
+
+label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 5px;
+}
+
+input {
+  font-family: inherit;
+  width: 100%;
+  max-width: 200px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.btn-calculadora-emprestimo {
+  font-size: 1rem;
+  background-color: #0078d4;
+  color: white;
+  padding: 10px 20px;
+  width: 100%;
+  max-width: 200px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-calculadora-emprestimo:hover {
+  background-color: #005a9e;
+}
+
+.table-calculadora-emprestimo {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.table-calculadora-emprestimo th, .table-calculadora-emprestimo td {
+  text-align: center;
+  padding: 10px 12px;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.table-calculadora-emprestimo th {
+  background-color: #747474;
+  color: #fff;
+}
+
+.table-calculadora-emprestimo tr:nth-child(even) {
+  background-color: #f3f3f3;
+}
+
+.table-calculadora-emprestimo tr:hover {
+  background-color: #d4d4d4;
+}
+
+.table-calculadora-emprestimo thead tr:first-child th:nth-child(1) {
+  background-color: #005a9e;
+  font-weight: 700;
+}
+
+.table-calculadora-emprestimo thead tr:first-child th:nth-child(2) {
+  background-color: #009e77;
+  font-weight: 700;
+}
+
+.table-calculadora-emprestimo thead tr:first-child th:nth-child(3) {
+  background-color: #9e7900;
+  font-weight: 700;
+}
+
+.table-calculadora-emprestimo thead tr:first-child th:nth-child(4) {
+  background-color: #9e3200;
+  font-weight: 700;
+}
+
+.mensagem-erro {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+
+@media (max-width: 500px) {
+  .form-calculadora-emprestimo {
+    grid-template-columns: 1fr;
+  }
+}

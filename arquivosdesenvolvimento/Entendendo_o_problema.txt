@@ -1,0 +1,58 @@
+Entendendo o problema:
+
+Usuário deverá digitar:
+- Data inicial do empréstimo
+- Data final do empréstimo
+- Data do primeiro pagamento
+- Valor do empréstimo
+- Taxa de juros (ao ano)
+
+Validações:
+- A data final deve ser maior que a data inicial
+- A data do primeiro pagamento deve estar entre a data inicial e final
+
+Considerações:
+1. Base de dias é fixo, valor de 360 dias
+2. Quantidade de parcelas vai variar conforme a data do primeiro pagamento e a data final que o usuário selecionou
+2.1 A data de primeiro pagamento será a data informada pelo usuário, a dos próximos meses (exceto o último) será no mesmo dia da data de primeiro pagamento (caso esse dia seja maior que a data de fim de mês, o pagamento deverá ser no fim do mês) e a última parcela será na data final do empréstimo (digitado pelo usuário)
+
+Interpretação da planilha excel (desconsiderando a primeira linha, que são sempre valores fixos conforme o que o usuário digitou):
+1. Empréstimo
+- Data competência 1: Sempre é a data inicial do empréstimo até chegar no mês do pagamento previsto, depois, sempre o dia do pagamento
+- Data competência 2: Sempre a data final do mês atual, exceto para o último mês, que será a própria data final digitada pelo usuário
+- Valor de empréstimo: Sempre R$0,00
+- Saldo devedor: Total + acumulado de juros
+
+2. Parcela
+- Consolidada: Se a data de competência for a data de pagamento, será o valor da atual parcela que está sendo paga
+- Total: Se a data de competência for a data de pagamento, será amortização + juros a serem pagos
+
+3. Principal
+- Amortização: Se a data de competência for a data de pagamento, será o valor do empréstimo / qtd parcelas (amortização fixa)
+- Saldo: Saldo anterior - amortização
+
+4. Juros
+- Provisão: (((taxa + 1) ^ ((qtd dias entre data competência atual e anterior) / base de dias)) - 1) * (saldo mes anterior + acumulado mes anterior)
+- Acumulado: acumulado anterior + provisão do mês - valor juros pago
+- Pago: Se a data de competência for a data de pagamento, será acumulado anterior + provisão do mês
+
+Ordem de "preenchimento" do programa, para que todos os cálculos possam ser realizados:
+1. Qtd parcelas
+2. Data competência
+3. Valor de empréstimo
+4. Consolidada
+5. Amortização
+6. Saldo
+7. Provisão
+8. Juros pago
+9. Acumulado
+10. Total
+11. Saldo devedor
+
+Desenvolvendo:
+- Para fazer todas as linhas da planilha, vou me basear sempre na quantidade de datas de competência que vai ter, logo, este será meu loop "básico"
+- Fazer uma função que retorne uma lista de datas de competencia, essas datas já deverão estar corretas com base no que o usuário digitou
+1. A primeira data é fixa, será a data inicial
+2. Se a data de pagamento for igual ao mês atual do while, acrescentar (OBS: mas se a data for maior do que o mês atual "suporta", será o fim do mês)
+3. Se a data de pagamento não for fim do mês, acrescentar a data de fim de mês
+4. A última data sempre será a data final
