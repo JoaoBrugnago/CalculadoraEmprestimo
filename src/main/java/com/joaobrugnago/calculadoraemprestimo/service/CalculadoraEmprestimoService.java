@@ -55,12 +55,6 @@ public class CalculadoraEmprestimoService {
             BigDecimal expoente = dias.divide(BASE_DIAS, SCALE, RoundingMode.HALF_UP);
             BigDecimal base = BigDecimal.ONE.add(taxaJuros);
 
-            /*
-            BigDecimal fator = BigDecimal.valueOf(
-                    Math.exp(expoente.multiply(BigDecimal.valueOf(Math.log(base.doubleValue()))).doubleValue())
-            );
-            */
-
             BigDecimal fator = BigDecimal.valueOf(Math.pow(base.doubleValue(), expoente.doubleValue()));
             BigDecimal provisao = fator
                     .subtract(BigDecimal.ONE)
